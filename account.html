@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://matcha.mizu.sh/matcha.css">
+</head>
+
+<body>
+    <h1>Balance Calculation</h1>
+    <input type="text" id="balance"><br />
+    <button onclick="add()">Add</button> | <button onclick="deduct()">Withdraw</button>
+
+
+    <div id='result'></div>
+
+
+
+    <script>
+        class Account {
+            #balance = 0
+            constructor(amount) {
+                this.#balance = amount
+            }
+            getBalance() {
+                return this.#balance
+            }
+            deposit(amount) {
+                this.#balance += amount * 1
+            }
+            withdraw(amount) {
+                if (amount > this.#balance) {
+                    return false
+                }
+
+                this.#balance -= amount
+                return true
+            }
+        }
+
+        class SmartConsoleMessage {
+            success(msg) {
+                console.log(`%c ${msg}`, 'color:green; font-size:20px')
+            }
+            error(msg) {
+                console.log(`%c ${msg}`, 'color:red; font-weight:600; font-size:20px')
+            }
+        }
+
+        const myAccount = new Account(0)
+        const scm = new SmartConsoleMessage()
+
+        function add() {
+            const balance = document.getElementById('balance').value
+            myAccount.deposit(balance)
+            scm.success("Amount Successfully Deposited")
+            showBalance()
+        }
+        function deduct() {
+            const balance = document.getElementById('balance').value
+            const result = myAccount.withdraw(balance)
+            if (result) {
+                scm.success("Successfully Withdrawn " + balance)
+            } else {
+                scm.error("Insufficient Fund")
+            }
+            showBalance()
+        }
+
+        function showBalance() {
+            const currentBalance = myAccount.getBalance()
+            const result = `Your Balance is ${currentBalance}`
+            document.getElementById('result').innerHTML = result
+        }
+    </script>
+</body>
+
+</html>
